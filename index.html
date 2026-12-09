@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10130f">
+    <meta name="author" content="Izsányi Buda, Zsámboki Zétény, Szeitl Bence">
+    <meta name="description" content="Fedezd fel a Z Casino játékait és próbáld ki a virtuális kaszinóélményt.">
+    <title>Z Casino — Játékok</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="JS/SFX.js" defer></script>
+    <script src="JS/VFX.js" defer></script>
+    <script src="JS/rulet.js" defer></script>
+    <script src="JS/balckJack.js" defer></script>
+    <script src="JS/poker.js" defer></script>
+    <script src="JS/auth.js" defer></script>
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar" aria-label="Fő navigáció">
+            <a class="brand" href="#" aria-label="Z Casino főoldal">
+                <span class="brand-mark">Z</span>
+                <span class="brand-name">Z<span>CASINO</span></span>
+            </a>
+
+            <div class="sidebar-label">MENÜ</div>
+            <nav class="side-nav">
+                <button class="nav-link is-active" type="button" data-filter="all">
+                    <span class="nav-icon">⌂</span> Főoldal
+                </button>
+                <button class="nav-link" type="button" data-filter="live">
+                    <span class="nav-icon">◉</span> Rulett és kártya
+                </button>
+                <button class="nav-link" type="button" data-filter="table">
+                    <span class="nav-icon">A</span> Asztali játékok
+                </button>
+                <button class="nav-link" type="button" data-filter="favorites">
+                    <span class="nav-icon">+</span> Kedvenceim
+                </button>
+                <button class="nav-link" id="profile-nav" type="button">
+                    <span class="nav-icon">◉</span> Profil
+                </button>
+            </nav>
+
+            <div class="sidebar-promo">
+                <span class="promo-icon">+</span>
+                <p class="promo-title">Játssz a saját tempódban</p>
+                <p class="promo-copy">Ez egy bemutató felület. A zsetonok virtuálisak.</p>
+            </div>
+
+            <div class="sidebar-footer">
+                <span class="online-dot"></span>
+                <span>Jó szórakozást!</span>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="breadcrumb"><span>Kaszinó</span><span class="crumb-separator">/</span> Játékok</div>
+                <div class="topbar-actions">
+                    <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="true" aria-label="Hanghatások kikapcsolása">SFX BE</button>
+                    <a class="sound-toggle" id="admin-link" href="/admin" aria-label="Admin felület">ADMIN</a>
+                    <div class="wallet" aria-label="Virtuális egyenleg">
+                        <span class="wallet-icon">◈</span>
+                        <span id="balance">—</span>
+                        <span class="wallet-unit">zseton</span>
+                    </div>
+                    <span class="account-name" id="account-name">Bejelentkezés</span>
+                    <button class="avatar" id="account-button" type="button" aria-label="Bejelentkezés">Z</button>
+                </div>
+            </header>
+
+            <section class="welcome-row">
+                <div>
+                    <p class="eyebrow"><span class="online-dot"></span> ÜDVÖZLÜNK A Z CASINÓBAN</p>
+                    <h1>A következő <span>nagy élményed</span> itt kezdődik.</h1>
+                    <p class="welcome-copy">Válassz egy játékot, és merülj el a kaszinó hangulatában.</p>
+                </div>
+                <button class="daily-bonus" id="bonus-button" type="button">
+                    <span class="bonus-icon">+</span>
+                    <span class="bonus-text"><strong id="bonus-title">Napi ajándék</strong><small id="bonus-caption">+500 virtuális zseton</small></span>
+                    <span class="bonus-arrow">→</span>
+                </button>
+            </section>
+
+            <section class="featured" aria-labelledby="featured-title">
+                <div class="featured-copy">
+                    <span class="featured-kicker">A HÉT KIEMELT JÁTÉKA</span>
+                    <h2 id="featured-title">Blackjack<br><span>Premium</span></h2>
+                    <p>Stratégia, izgalom és egy leosztás, ami mindent megváltoztathat.</p>
+                    <button class="button button-gold" type="button" data-open-game="blackjack">
+                        Felfedezem <span aria-hidden="true">→</span>
+                    </button>
+                </div>
+                <div class="featured-art" aria-hidden="true">
+                    <div class="featured-glow"></div>
+                    <div class="playing-card card-back">Z</div>
+                    <div class="playing-card card-front"><span>A</span><b>P</b><small>A</small></div>
+                    <div class="featured-chip">Z</div>
+                </div>
+                <div class="featured-index"><span>01</span> / 03</div>
+            </section>
+
+            <section class="games-section" id="games">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">TALÁLD MEG A KEDVENCED</p>
+                        <h2 id="games-heading">Népszerű játékok</h2>
+                    </div>
+                    <label class="search-box">
+                        <span aria-hidden="true">⌕</span>
+                        <input id="game-search" type="search" placeholder="Játék keresése..." autocomplete="off" aria-label="Játék keresése">
+                    </label>
+                </div>
+
+                <div class="category-tabs" role="group" aria-label="Játékkategóriák">
+                    <button class="category-tab is-active" type="button" data-filter="all">Összes játék</button>
+                    <button class="category-tab" type="button" data-filter="live">Rulett és kártya</button>
+                    <button class="category-tab" type="button" data-filter="table">Asztali</button>
+                    <button class="category-tab" type="button" data-filter="poker">Póker</button>
+                </div>
+
+                <div class="game-grid" id="game-grid">
+                    <article class="game-card" data-game="roulette" data-category="live table" data-name="Rulett" data-description="Az európai rulettben fogadhatsz pirosra, feketére vagy egy konkrét számra. A játék virtuális zsetonokkal működik." data-symbol="R">
+                        <button class="favorite-button" type="button" aria-label="Rulett hozzáadása a kedvencekhez" aria-pressed="false">+</button>
+                        <button class="game-open" type="button" aria-label="Rulett indítása">
+                            <span class="game-art art-roulette"><span class="art-symbol" aria-hidden="true">R</span><span class="art-orbit"></span><span class="art-tag">RULETT</span></span>
+                            <span class="game-info"><span><strong>Rulett</strong><small>Asztali · Európai</small></span><span class="game-arrow">↗</span></span>
+                        </button>
+                    </article>
+                    <article class="game-card" data-game="blackjack" data-category="table live" data-name="Blackjack" data-description="Klasszikus blackjack: közelítsd meg a 21-et anélkül, hogy túllépnéd. Tartsd szemmel az osztó lapjait!" data-symbol="A">
+                        <button class="favorite-button" type="button" aria-label="Blackjack hozzáadása a kedvencekhez" aria-pressed="false">+</button>
+                        <button class="game-open" type="button" aria-label="Blackjack indítása">
+                            <span class="game-art art-blackjack"><span class="mini-card mini-card-back">Z</span><span class="mini-card mini-card-front">A<span>P</span></span><span class="art-tag">KLASSZIKUS</span></span>
+                            <span class="game-info"><span><strong>Blackjack</strong><small>Asztali · 21-es</small></span><span class="game-arrow">↗</span></span>
+                        </button>
+                    </article>
+                    <article class="game-card" data-game="poker" data-category="poker table" data-name="Póker" data-description="Ötlapos póker a gép ellen. Jelöld ki a cserélni kívánt lapokat, majd hasonlítsd össze a kezedet az osztóéval." data-symbol="P">
+                        <button class="favorite-button" type="button" aria-label="Póker hozzáadása a kedvencekhez" aria-pressed="false">+</button>
+                        <button class="game-open" type="button" aria-label="Póker indítása">
+                            <span class="game-art art-poker"><span class="poker-suit">P <i>K</i><br>T <i>D</i></span><span class="art-tag">PÓKER</span></span>
+                            <span class="game-info"><span><strong>Ötlapos póker</strong><small>Póker · Osztó ellen</small></span><span class="game-arrow">↗</span></span>
+                        </button>
+                    </article>
+                </div>
+                <p class="empty-state" id="empty-state" hidden>Nincs a keresésnek megfelelő játék. Próbálj másik kifejezést!</p>
+            </section>
+
+            <footer class="page-footer">
+                <span>© 2026 Z Casino</span>
+                <span>Csak szórakozásból · A zsetonok virtuálisak, valódi pénzre nem válthatók.</span>
+            </footer>
+        </main>
+    </div>
+
+    <dialog class="game-dialog" id="game-dialog" aria-labelledby="dialog-title">
+        <canvas class="vfx-canvas" id="vfxCanvas" aria-hidden="true" style="pointer-events:none"></canvas>
+        <button class="dialog-close" id="dialog-close" type="button" aria-label="Ablak bezárása">×</button>
+        <div class="dialog-art" id="dialog-art" aria-hidden="true"></div>
+        <p class="eyebrow">JÁTÉK RÉSZLETEI</p>
+        <h2 id="dialog-title"></h2>
+        <p class="dialog-description" id="dialog-description"></p>
+        <div class="game-play-area" id="game-play-area" hidden></div>
+        <div class="dialog-note" id="dialog-note"><span aria-hidden="true">◈</span> Virtuális zsetonok. Félbehagyott kör bezáráskor visszajár.</div>
+        <button class="button button-secondary dialog-done" id="dialog-done" type="button">Bezárás</button>
+    </dialog>
+    <dialog class="auth-dialog" id="auth-dialog" aria-labelledby="auth-title">
+        <button class="dialog-close" id="auth-close" type="button" aria-label="Ablak bezárása">×</button>
+        <p class="eyebrow">Z CASINO FIÓK</p>
+        <h2 id="auth-title">Fiók</h2>
+        <div class="auth-tabs" id="auth-tabs" role="tablist" aria-label="Fiókműveletek">
+            <button type="button" class="auth-tab is-active" data-auth-mode="login" role="tab" aria-selected="true">Bejelentkezés</button>
+            <button type="button" class="auth-tab" data-auth-mode="register" role="tab" aria-selected="false">Regisztráció</button>
+        </div>
+        <form class="auth-form" id="login-form" autocomplete="on">
+            <label class="game-field">Felhasználónév
+                <input name="username" type="text" minlength="3" maxlength="24" autocomplete="username" required>
+            </label>
+            <label class="game-field">Jelszó
+                <input name="password" type="password" maxlength="128" autocomplete="current-password" required>
+            </label>
+            <p class="auth-message" id="login-message" role="status" aria-live="polite"></p>
+            <button class="button button-gold" type="submit">Bejelentkezés</button>
+            <button class="button button-secondary" id="forgot-password-toggle" type="button">Elfelejtettem a jelszavam</button>
+        </form>
+        <form class="auth-form" id="forgot-password-form" autocomplete="on" hidden>
+            <label class="game-field">Felhasználónév
+                <input name="username" type="text" minlength="3" maxlength="24" autocomplete="username" required>
+            </label>
+            <p class="auth-message" id="forgot-password-message" role="status" aria-live="polite"></p>
+            <button class="button button-gold" type="submit">Jelszósegítséget kérek</button>
+            <button class="button button-secondary" id="forgot-password-back" type="button">Vissza a bejelentkezéshez</button>
+        </form>
+        <form class="auth-form" id="register-form" autocomplete="on" hidden>
+            <label class="game-field">Felhasználónév
+                <input name="username" type="text" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" autocomplete="username" required>
+            </label>
+            <label class="game-field">Jelszó (legalább 10 karakter)
+                <input name="password" type="password" minlength="10" maxlength="128" autocomplete="new-password" required>
+            </label>
+            <p class="auth-message" id="register-message" role="status" aria-live="polite"></p>
+            <button class="button button-gold" type="submit">Fiók létrehozása</button>
+        </form>
+        <section class="auth-profile" id="auth-profile" hidden>
+            <p id="auth-profile-name"></p>
+            <p id="profile-spending-summary"></p>
+            <p class="auth-message" id="profile-message" role="status" aria-live="polite"></p>
+            <button class="button button-secondary" id="credit-help-request" type="button" hidden>Segítséget kérek az admintól</button>
+            <form class="auth-form" id="profile-settings-form">
+                <label class="game-field">Napi költési keret (zseton; üresen korlátlan)
+                    <input name="dailySpendLimit" type="number" min="0" max="9000000000000" step="1">
+                </label>
+                <button class="button button-secondary" type="submit">Keret mentése</button>
+            </form>
+            <form class="auth-form" id="profile-password-form">
+                <label class="game-field">Jelenlegi jelszó
+                    <input name="currentPassword" type="password" maxlength="128" autocomplete="current-password" required>
+                </label>
+                <label class="game-field">Új jelszó (legalább 10 karakter)
+                    <input name="newPassword" type="password" minlength="10" maxlength="128" autocomplete="new-password" required>
+                </label>
+                <button class="button button-secondary" type="submit">Jelszó módosítása</button>
+            </form>
+            <button class="button button-secondary" id="auth-logout" type="button">Kijelentkezés</button>
+        </section>
+    </dialog>
+    <dialog class="auth-dialog profile-dialog" id="profile-dialog" aria-labelledby="profile-page-title">
+        <button class="dialog-close" id="profile-dialog-close" type="button" aria-label="Profil bezárása">×</button>
+        <p class="eyebrow">Z CASINO · FIÓK</p>
+        <h2 id="profile-page-title">Profil és beállítások</h2>
+        <section class="auth-profile" id="profile-page-content" hidden>
+            <p id="profile-page-name"></p>
+            <p id="profile-page-spending-summary"></p>
+            <p class="auth-message" id="profile-page-message" role="status" aria-live="polite"></p>
+            <button class="button button-secondary" id="profile-page-credit-help" type="button" hidden>Segítséget kérek az admintól</button>
+            <form class="auth-form" id="profile-page-settings-form">
+                <label class="game-field">Napi költési keret (zseton; üresen korlátlan)
+                    <input name="dailySpendLimit" type="number" min="0" max="9000000000000" step="1">
+                </label>
+                <button class="button button-secondary" type="submit">Keret mentése</button>
+            </form>
+            <form class="auth-form" id="profile-page-password-form">
+                <label class="game-field">Jelenlegi jelszó
+                    <input name="currentPassword" type="password" maxlength="128" autocomplete="current-password" required>
+                </label>
+                <label class="game-field">Új jelszó (legalább 10 karakter)
+                    <input name="newPassword" type="password" minlength="10" maxlength="128" autocomplete="new-password" required>
+                </label>
+                <button class="button button-secondary" type="submit">Jelszó módosítása</button>
+            </form>
+        </section>
+        <section class="auth-profile" id="profile-page-guest" hidden>
+            <p>A profilbeállítások megtekintéséhez jelentkezz be a fiókodba.</p>
+            <button class="button button-gold" id="profile-page-login" type="button">Bejelentkezés</button>
+        </section>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

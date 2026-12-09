@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+casino.sqlite3
+casino.sqlite3-shm
+casino.sqlite3-wal
